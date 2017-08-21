@@ -35,3 +35,23 @@ getSoup(url):
     Returns: soup
 
         soup: A BeautifulSoup object for the XML file.
+
+getUrls(url):
+
+    Takes: url
+
+        url: A string containing the url of a robots.txt sitemap or urlset.
+
+    Returns: results
+
+        results: A set containing all the urls found under the sitemap or urlset.
+
+    This function recursively crawls the sitemap to extract other sitemaps and urlsets to find urls.
+
+crawlApartments():
+
+    Takes: None
+
+    Returns: A set of active urls for apartments.com
+
+    This function is a wrapper for getUrls(url) that uses the url https://www.apartments.com/sitemap_AllProfiles.xml.gz
