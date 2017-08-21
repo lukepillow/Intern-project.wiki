@@ -67,8 +67,28 @@ getHTML(response):
 
 getJSON(soup):
 
+    Takes: soup
 
+        soup: A BeatifulSoup object for an apartments.com page.
 
+    Returns: result
 
+        result: The decoded JSON object found within the apartments.com page.
+
+crawl(url):
+
+    Takes: url
+
+        url: An apartments.com url.
+
+    Returns: None
+
+    This function works in 3 steps.
+
+    1. Get a response for an apartments.com url.
+
+    2. Parse the response.
+
+    3. Create a new database connection, insert the data, and close the connection.
 
 
