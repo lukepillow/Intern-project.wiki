@@ -91,4 +91,25 @@ crawl(url):
 
     3. Create a new database connection, insert the data, and close the connection.
 
+go(numThreads, batchSize):
+
+    Takes: numThreads, batchSize
+
+        numThreads: The number of threads to be created to execute the crawl(url) function simultaneously.
+
+        batchSize: The number of urls to crawl per batch.
+
+    Returns: None
+
+    This function works in 5 steps:
+
+    1. Using the global variables urls_to_crawl and crawled_urls, select a batch of length batchSize from urls_to_crawl.
+    2. Using multiprocessing, create a pool of numThreads threads and map it to the batch.
+
+    3. Remove the crawled urls from urls_to_crawl and add them to crawled_urls.
+
+    4. Print/Log the current progress.
+
+    5. Recursively call go(numThreads, batchSize) until all urls in urls_to_crawl are crawled.
+
 
