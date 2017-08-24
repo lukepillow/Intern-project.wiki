@@ -1,4 +1,15 @@
-Most of the functionality for the apartments.com crawler is in the url_data_crawler.py file.
+Most of the functionality for the apartments.com crawler is in the url_data_crawler-v2.py file.
+
+
+v2 contains many improvements over the original crawler:
+
+    1. crawl(url) no longer inserts the data during crawling. Instead it is returned and inserted after multiprocessing.
+Now instead of one database connection per url, there is only one per whole batch.
+This unfortunately has the side effect of losing the current batch progress if an error in encountered during crawling.
+
+    2. 
+
+
 
 The main() method of this file has roughly 3 steps:
 
@@ -9,7 +20,6 @@ The main() method of this file has roughly 3 steps:
 3. It calls goWrapper(), which is a wrapper for go() which automatically restarts after an error (usually caused by a failed database connection.*
 
 *Note this not always be desirable behavior. Be very careful that the program does not crash very very ungracefully.
-
 
 
 
@@ -89,7 +99,7 @@ crawl(url):
 
     2. Parse the response.
 
-    3. Create a new database connection, insert the data, and close the connection.
+    3. Return the data as a tuple
 
 go(numThreads, batchSize):
 
@@ -101,13 +111,16 @@ go(numThreads, batchSize):
 
     Returns: None
 
-    This function works in 5 steps:
+    This function works in 6 steps:
 
     1. Using the global variables urls_to_crawl and crawled_urls, select a batch of length batchSize from urls_to_crawl.
+
     2. Using multiprocessing, create a pool of numThreads threads and map it to the batch.
 
-    3. Remove the crawled urls from urls_to_crawl and add them to crawled_urls.
+    3. After the crawl is complete, clean the output and batch insert the data into the database using insert_into_database()
 
-    4. Print/Log the current progress.
+    4. Remove the crawled urls from urls_to_crawl and add them to crawled_urls.
 
-    5. Recursively call go(numThreads, batchSize) until all urls in urls_to_crawl are crawled.
+    5. Print/Log the current progress.
+
+    6. Recursively call go(numThreads, batchSize) until all urls in urls_to_crawl are crawled.
