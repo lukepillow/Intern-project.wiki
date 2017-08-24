@@ -11,6 +11,8 @@ Errors are handled much better, especially errors resulting from denied connecti
 
 
 
+
+
 The main() method of this file has roughly 3 steps:
 
 1. It imports url_scrape.py, and uses it to crawl the apartments.com robots.txt for the sitemap containing a list of active listings.
