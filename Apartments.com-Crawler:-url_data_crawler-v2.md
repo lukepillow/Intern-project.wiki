@@ -3,15 +3,15 @@ Most of the functionality for the apartments.com crawler is in the url_data_craw
 
 v2 contains a few improvements over the original crawler:
 
-crawl(url) no longer inserts the data during crawling. Instead it is returned and inserted after multiprocessing.
+*crawl(url) no longer inserts the data during crawling. Instead it is returned and inserted after multiprocessing.
 Now instead of one database connection per url, there is only one per whole batch.
 This unfortunately has the side effect of losing the current batch progress if an error in encountered during crawling.
 
-Errors are handled much better, especially errors resulting from denied connections due to too many simultaneous requests.
+*Errors are handled much better, especially errors resulting from denied connections due to too many simultaneous requests.
 
 
 
-
+Overview:
 
 The main() method of this file has roughly 3 steps:
 
