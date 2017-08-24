@@ -1,3 +1,6 @@
+NOTE: This crawler is outdated. Please use url_data_crawler-v2 instead!
+
+
 Most of the functionality for the apartments.com crawler is in the url_data_crawler.py file.
 
 The main() method of this file has roughly 3 steps:
