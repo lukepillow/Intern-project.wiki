@@ -1,13 +1,13 @@
 Most of the functionality for the apartments.com crawler is in the url_data_crawler-v2.py file.
 
 
-v2 contains many improvements over the original crawler:
+v2 contains a few improvements over the original crawler:
 
-    1. crawl(url) no longer inserts the data during crawling. Instead it is returned and inserted after multiprocessing.
+crawl(url) no longer inserts the data during crawling. Instead it is returned and inserted after multiprocessing.
 Now instead of one database connection per url, there is only one per whole batch.
 This unfortunately has the side effect of losing the current batch progress if an error in encountered during crawling.
 
-    2. 
+Errors are handled much better, especially errors resulting from denied connections due to too many simultaneous requests.
 
 
 
