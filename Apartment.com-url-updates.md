@@ -82,6 +82,40 @@ crawlApartments():
 
     Returns: A set of active urls for apartments.com
 
-    This function is a wrapper for getUrls(url) that uses the url https://www.apartments.com/sitemap_AllProfiles.xml.gz
+    This function is a wrapper for getUrls(url) that uses the url: https://www.apartments.com/sitemap_AllProfiles.xml.gz
 
+login_to_database():
 
+    Returns: conn, cur
+
+        conn: Database connection
+
+        cur:  Cursor for the conn object
+
+    This function is a wrapper for connect_postgresql() that loads the needed credentials from a file credentials.py in the same directory.
+
+insert_into_table(active_urls, batch_size=200):
+
+    Takes: batch_size
+
+        batch_size: The number of values to insert per round trip to server. 200 is somewhat optimal.
+
+    Returns: None
+
+    This function has 4 parts:
+
+    1. Take the active_urls as list
+
+    2. Create a new database connection.
+
+    3. Upload the list.
+
+    4. Close the database connection.
+
+save(data):
+
+    Takes: Some data, in this case a Set object containing crawled Apartment.com urls.
+
+    Returns: None
+
+    This function saves the data to 'Apt_active_ids_day_month_year.csv'
